@@ -3,7 +3,7 @@
 ## 2026-07-05 - Mainline B MVP
 
 Branch: task/mainline-b-mvp
-Commit: pending
+Commit: 92138b3
 
 Completed:
 - Read `AGENT.md`.
@@ -37,3 +37,33 @@ Open issues:
 
 Human review needed:
 - None for M0 assumptions.
+
+## 2026-07-05 - L1 QWZ numerics foundation
+
+Branch: task/mainline-b-mvp
+Commit: pending
+
+Completed:
+- Implemented `qwzD`, analytic energy, analytic gap, QWZ phase table, finite-difference Berry curvature, Riemann Chern, FHS Chern, solid-angle count, safe Chern gating, and warning id evaluation.
+- Added table-driven tests for m = -3, -1, 1, 3 and critical points m = -2, 0, 2.
+- Cross-checked Riemann, FHS, and solid-angle Chern away from gap closings.
+
+Changed files:
+- `src/lib/numerics/qwz.ts`
+- `src/lib/numerics/index.ts`
+- `tests/numerics/qwz.test.ts`
+
+Documents updated:
+- `docs/tasks.md`
+
+Validation:
+- `pnpm lint`: passed.
+- `pnpm typecheck`: passed.
+- `pnpm test`: passed, 3 files / 20 tests.
+- `pnpm build`: passed.
+
+Open issues:
+- No UI wiring yet; B1-B8 still render skeleton placeholders.
+
+Human review needed:
+- Check QWZ sign convention if external references with opposite convention are later added.
