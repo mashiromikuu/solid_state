@@ -6,7 +6,7 @@
 你是本仓库的 coding agent。请全程遵守 `AGENT.md`，并以 `solid_state_topology_lab_design.md` 为产品与技术设计基线。默认中文沟通；代码、API、组件名、物理术语、技术栈使用 English。
 
 任务目标：
-构建一个可运行、可验证、可静态导出的 Next.js + TypeScript 应用，实现 Topology Lab 的主线 B：二维能带拓扑 MVP。MVP 范围只包含 B1-B8：
+构建一个可运行、可验证、可静态导出的 Next.js + TypeScript 应用。执行顺序必须是：先搭建 Topology Lab 的通用架构骨架，再在该骨架上实现主线 B：二维能带拓扑 MVP。MVP 范围只包含 B1-B8：
 
 - B1 Two-band Hamiltonian Explorer
 - B2 Gap Closing and Topological Phase Transition
@@ -20,21 +20,51 @@
 不要实现 B9/B10/B11，不要实现主线 A/C/D/E/F，不要引入后端服务，不要支持 arbitrary N-band，不要执行无限制 Hamiltonian code execution。
 
 成功标准：
-1. `pnpm install` 后可运行 `pnpm dev` 打开主线 B 应用。
-2. `pnpm build` 成功，Next.js 使用静态优先配置，Phase 1-5 不依赖后端。
-3. 首页不是 landing page，而是可操作的主线 B 学习路径/工作台，能进入 B1-B8。
-4. B1-B8 每个 demo 都有真实交互、参数控制、测量面板、ComputeModeBadge、NumericalWarning 接入点、URL state round-trip。
-5. L1 两带 QWZ 数值库完整实现并有单元测试：energy、gap、phase table、Berry curvature、Riemann Chern、FHS Chern、solid-angle count。
-6. B6/B7/B8 的 L2 ribbon 计算不阻塞 UI；MVP 可先用 Web Worker + JS Jacobi/QR fallback，WASM 只预留接口，不强行完成。
-7. 全部代码通过 lint、type-check、test、build。
-8. 任务完成后 commit 并 push 当前任务分支到 GitHub。
+1. Architecture Skeleton Gate 先通过：`pnpm dev` 能打开 skeleton 应用；`pnpm build` 成功；首页和 `/b/[demoId]` 路由能基于 registry 渲染 B1-B8 的 placeholder shell；schema、registry、provider interfaces、URL state、shared component shells、tokens、docs 都已落位。
+2. Skeleton Gate 通过后先 commit；不要在 skeleton commit 前实现具体 B demo 的物理计算和复杂视图。
+3. 在已验证 skeleton 上实现主线 B MVP。最终 `pnpm install` 后可运行 `pnpm dev` 打开主线 B 应用。
+4. 最终 `pnpm build` 成功，Next.js 使用静态优先配置，Phase 1-5 不依赖后端。
+5. 首页不是 landing page，而是可操作的主线 B 学习路径/工作台，能进入 B1-B8。
+6. B1-B8 每个 demo 都有真实交互、参数控制、测量面板、ComputeModeBadge、NumericalWarning 接入点、URL state round-trip。
+7. L1 两带 QWZ 数值库完整实现并有单元测试：energy、gap、phase table、Berry curvature、Riemann Chern、FHS Chern、solid-angle count。
+8. B6/B7/B8 的 L2 ribbon 计算不阻塞 UI；MVP 可先用 Web Worker + JS Jacobi/QR fallback，WASM 只预留接口，不强行完成。
+9. 全部代码通过 lint、type-check、test、build。
+10. 每个 major milestone commit 一次；任务完成后 push 当前任务分支到 GitHub。
 
 先做这些准备：
 1. 查看 Git 状态：`git status --short`。
 2. 如当前分支不是专用任务分支，创建 `task/mainline-b-mvp`。
 3. 阅读 `AGENT.md`。
 4. 阅读 `solid_state_topology_lab_design.md` 的 Part 1、Part 2、Part 3、Part 4、Part 7、Part 8 中 B1-B8、Part 9、Part 10、Part 11、Part 12。
-5. 明确报告你的实现假设和阶段计划。
+5. 明确报告你的实现假设和阶段计划。计划必须分为 Architecture Skeleton 阶段和 Mainline B Implementation 阶段。
+
+执行顺序硬约束：
+不要直接开始写 B1-B8 的具体 demo。先完成并验证架构骨架。只有 Architecture Skeleton Gate 通过并提交后，才能开始主线 B 的物理计算和 demo 实现。
+
+Architecture Skeleton Gate 必须交付：
+- Next.js App Router project scaffold: `app/layout.tsx`, `app/page.tsx`, `app/b/[demoId]/page.tsx`.
+- Static-first config: Phase 1-5 no backend assumption is encoded.
+- TypeScript strict enough to catch schema/provider mistakes.
+- Design tokens: `src/styles/tokens.css` with semantic colors and layout variables.
+- Demo schema: `src/demos/schema.ts` with `DemoMeta`, `DemoDefinition`, `ParameterSpec`, `ViewSpec`, `LearningTask`, warning and slot types.
+- Demo registry: `src/demos/registry.ts` with exactly B1-B8 metadata and placeholder loaders/components.
+- Routing shell: homepage reads registry; `/b/[demoId]` resolves demo by id; unknown id renders a typed not-found state.
+- Common layout/UI shells: `DemoShell`, `DemoNav`, `ParameterPanel`, `MeasurementPanel`, `ComputeModeBadge`, `NumericalWarningBadge`, `TopologyBadge`, `FormulaCard`, `ObservationTaskCard`.
+- Visualization component shells with stable props but placeholder rendering: `BZHeatmap`, `BlochSphereView`, `BandPathPlot`, `BandSurfaceView`, `ChernAccumulator`, `RibbonSpectrumView`, `LatticeWavefunctionView`.
+- Compute abstractions only: `ComputeProvider`, inline/worker/precomputed/remote interface stubs, worker message protocol types. Do not implement heavy physics yet.
+- URL state helper and tests for round-trip serialization.
+- Placeholder demo packages for B1-B8 that use the shared shell and show their meta, parameters, tasks, warnings, slots, and extension declarations.
+- Docs: `README.md`, `docs/architecture.md`, `docs/tasks.md`, `docs/decisions.md`.
+- Validation scripts in `package.json`: lint, typecheck, test, build.
+
+Architecture Skeleton Gate validation:
+- `pnpm install`
+- `pnpm lint`
+- `pnpm typecheck`
+- `pnpm test`
+- `pnpm build`
+- Manual route check in dev server: homepage and every `/b/<demoId>` placeholder route render without runtime errors.
+- Commit after this gate with a message like `feat(architecture): scaffold topology lab skeleton`.
 
 硬性架构：
 - Framework: Next.js App Router + TypeScript.
@@ -238,16 +268,48 @@ B8 requirements：
 - Worker returns selected eigenvector on demand.
 - Analyze centroid, IPR, xi by fitting log |psi(y)|^2 tail; show fit residual.
 
-MVP implementation strategy：
-1. Scaffold project and core architecture first.
-2. Implement tokens, layout, registry, schema, URL state, common UI.
-3. Implement L1 QWZ numerics with tests before visual demos.
-4. Implement B1-B5 using L1 components and shared linked cursor.
-5. Implement worker infrastructure and B6 provider with performance caps.
-6. Implement B7 by composing B3/B6 components.
-7. Implement B8 using B6 provider and selected eigenstate analysis.
-8. Add docs and tests.
-9. Run verification and commit/push.
+Milestone implementation strategy：
+
+M0 - Architecture Skeleton Gate:
+- Scaffold project, app routes, tokens, schema, registry, URL state, provider interfaces, shared component shells, B1-B8 placeholder demo packages, docs, and validation scripts.
+- No concrete B demo physics beyond metadata and placeholder state.
+- Run lint/typecheck/test/build and commit.
+
+M1 - L1 Numerics Foundation:
+- Implement QWZ d-vector, energy, gap, phase table, Berry curvature, Riemann Chern, FHS Chern, and solid-angle count.
+- Add table-driven tests and cross-check tests before wiring into UI.
+- Commit only after tests pass.
+
+M2 - Shared Visualization Foundation:
+- Replace placeholder shells for `BZHeatmap`, `BlochSphereView`, `BandPathPlot`, `BandSurfaceView`, `PhaseAxisSlider`, `GapMeter`, `TopologyBadge`, `ChernAccumulator`, `LinkedCursorController`, and `MeasurementPanel` with working reusable components.
+- Keep component APIs generic so future mainlines can reuse them.
+- Add lightweight visual fixtures or story/demo states.
+- Commit after lint/typecheck/build pass.
+
+M3 - B1-B5 L1 Demo Implementation:
+- Implement B1-B5 using the L1 numerics and shared visualization foundation.
+- Ensure linked cursor, URL state, warnings, tasks, formulas, and measurement panels are wired for each demo.
+- Do not start B6 until B1-B5 share components instead of duplicating local one-off views.
+- Commit after tests and build pass.
+
+M4 - L2 Worker and Ribbon Foundation:
+- Implement worker protocol, cancellable/debounced compute calls, ghost previous result UI, and QWZ ribbon provider.
+- MVP may cap W/k sampling to keep the UI responsive.
+- Add provider contract tests and at least one small deterministic ribbon spectrum test.
+- Commit after validation.
+
+M5 - B6-B8 Edge Demo Implementation:
+- Implement B6 using the ribbon provider.
+- Implement B7 by composing independent B3/B6 compute chains.
+- Implement B8 by reusing B6 selector/provider and adding eigenstate analysis.
+- Commit after validation.
+
+M6 - Integration, Documentation, and Release Check:
+- Update README, architecture, tasks, and decisions.
+- Run full validation.
+- Verify registry contains exactly B1-B8 P0 demos for MVP.
+- Verify no demo imports another demo's internals; shared code lives in `@/lib` or `@/components/viz`.
+- Push current branch.
 
 Validation commands:
 - `pnpm lint`
