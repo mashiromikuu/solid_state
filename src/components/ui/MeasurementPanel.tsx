@@ -1,6 +1,17 @@
 import type { ObservableSpec } from "@/demos/schema";
 
-export function MeasurementPanel({ observables }: { observables: ObservableSpec[] }) {
+export interface MeasurementValue {
+  value: string | number | null;
+  detail?: string;
+}
+
+export function MeasurementPanel({
+  observables,
+  values
+}: {
+  observables: ObservableSpec[];
+  values?: Record<string, MeasurementValue>;
+}) {
   return (
     <section className="panel" aria-label="measurements">
       <h2>Measurements</h2>
@@ -9,8 +20,9 @@ export function MeasurementPanel({ observables }: { observables: ObservableSpec[
           <div key={observable.key}>
             <dt>{observable.label.en}</dt>
             <dd>
-              <span>pending</span>
+              <span>{values?.[observable.key]?.value ?? "pending"}</span>
               {observable.unit ? <small>{observable.unit}</small> : null}
+              {values?.[observable.key]?.detail ? <small>{values[observable.key].detail}</small> : null}
             </dd>
           </div>
         ))}

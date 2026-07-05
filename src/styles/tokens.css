@@ -386,6 +386,145 @@
     linear-gradient(135deg, #111827, #151a22 60%, #0e1116);
 }
 
+.canvas-viz,
+.svg-viz,
+.surface-viz,
+.accumulator-viz {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #111827;
+}
+
+.canvas-viz canvas,
+.svg-viz svg,
+.surface-viz svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  touch-action: none;
+}
+
+.three-mount {
+  width: 100%;
+  min-height: 340px;
+}
+
+.canvas-viz__label {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  display: grid;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.canvas-viz__label span {
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.plot-bg {
+  fill: #111827;
+}
+
+.plot-axis {
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1;
+}
+
+.plot-cursor {
+  stroke: var(--color-critical-amber);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.plot-label {
+  fill: var(--color-critical-amber);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.band-fill {
+  fill: rgba(20, 184, 166, 0.1);
+}
+
+.band-line {
+  fill: none;
+  stroke-width: 2;
+}
+
+.band-line--upper,
+.surface-dot--upper {
+  stroke: var(--color-positive);
+  fill: var(--color-positive);
+}
+
+.band-line--lower,
+.surface-dot--lower {
+  stroke: var(--color-negative);
+  fill: var(--color-negative);
+}
+
+.surface-dot {
+  opacity: 0.76;
+}
+
+.accumulator-viz {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 24px;
+}
+
+.accumulator-viz__tube {
+  position: relative;
+  width: 54px;
+  height: 240px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.accumulator-viz__fill {
+  position: absolute;
+  right: 0;
+  bottom: 50%;
+  left: 0;
+  min-height: 2px;
+}
+
+.accumulator-viz__fill--positive {
+  background: var(--color-positive);
+}
+
+.accumulator-viz__fill--negative {
+  background: var(--color-negative);
+}
+
+.accumulator-viz__readout {
+  display: grid;
+  gap: 8px;
+}
+
+.accumulator-viz__readout b {
+  color: var(--color-topo-teal);
+  font-family: var(--font-mono);
+  font-size: 2rem;
+}
+
+.accumulator-viz__readout span,
+.accumulator-viz__readout small {
+  color: var(--color-muted);
+}
+
 .linked-view .viz-frame {
   min-height: 220px;
 }

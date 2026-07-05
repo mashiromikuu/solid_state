@@ -41,7 +41,7 @@ Human review needed:
 ## 2026-07-05 - L1 QWZ numerics foundation
 
 Branch: task/mainline-b-mvp
-Commit: pending
+Commit: 00e92a5
 
 Completed:
 - Implemented `qwzD`, analytic energy, analytic gap, QWZ phase table, finite-difference Berry curvature, Riemann Chern, FHS Chern, solid-angle count, safe Chern gating, and warning id evaluation.
@@ -67,3 +67,33 @@ Open issues:
 
 Human review needed:
 - Check QWZ sign convention if external references with opposite convention are later added.
+
+## 2026-07-05 - Shared visualization foundation
+
+Branch: task/mainline-b-mvp
+Commit: pending
+
+Completed:
+- Upgraded shared UI controls to support controlled values and callbacks.
+- Implemented Canvas2D `BZHeatmap`, SVG `BandPathPlot` and projected `BandSurfaceView`, working `ChernAccumulator`, Canvas2D `RibbonSpectrumView`, Canvas2D `LatticeWavefunctionView`, and lightweight three.js `BlochSphereView`.
+- Added stable CSS for plot, canvas, accumulator, and three.js mount surfaces.
+
+Changed files:
+- `src/components/ui/*`
+- `src/components/viz/*`
+- `src/styles/tokens.css`
+
+Documents updated:
+- `docs/tasks.md`
+
+Validation:
+- `pnpm typecheck`: passed.
+- `pnpm lint`: passed.
+- `pnpm test`: passed, 3 files / 20 tests.
+- `pnpm build`: passed.
+
+Open issues:
+- Shared components are not wired into B demo runtime yet.
+
+Human review needed:
+- Three.js sphere is intentionally lightweight; advanced camera controls remain future polish.
