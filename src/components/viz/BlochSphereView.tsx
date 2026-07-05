@@ -5,7 +5,7 @@ import * as THREE from "three";
 
 export interface BlochSphereViewProps {
   title?: string;
-  vector?: [number, number, number];
+  vector?: readonly [number, number, number];
   meshPoints?: Float32Array;
 }
 

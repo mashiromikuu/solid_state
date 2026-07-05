@@ -1,4 +1,4 @@
-import PlaceholderDemo from "../PlaceholderDemo";
+import QwzDemoRuntime from "../QwzDemoRuntime";
 import {
   baseIndicators,
   baseWarnings,
@@ -85,4 +85,4 @@ export const definition: DemoDefinition = {
   extensions: [extension("codemirror-d-vector", "Constrained d-vector editor", "Enable the CodeMirror 6 L1 expression editor.")]
 };
 
-export default PlaceholderDemo;
+export default QwzDemoRuntime;

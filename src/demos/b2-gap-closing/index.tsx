@@ -1,4 +1,4 @@
-import PlaceholderDemo from "../PlaceholderDemo";
+import QwzDemoRuntime from "../QwzDemoRuntime";
 import {
   baseIndicators,
   baseWarnings,
@@ -77,4 +77,4 @@ export const definition: DemoDefinition = {
   extensions: [extension("pin-compare-surfaces", "Pin compare surfaces", "Overlay pre- and post-transition band surfaces.")]
 };
 
-export default PlaceholderDemo;
+export default QwzDemoRuntime;

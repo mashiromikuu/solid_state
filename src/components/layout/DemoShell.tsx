@@ -1,4 +1,5 @@
 import type { DemoDefinition, ViewSpec } from "@/demos/schema";
+import type { ReactNode } from "react";
 import {
   BandPathPlot,
   BandSurfaceView,
@@ -10,6 +11,8 @@ import {
   VizFrame
 } from "@/components/viz";
 import {
+  type MeasurementValue,
+  type ParameterValue,
   ComputeModeBadge,
   FormulaCard,
   GapMeter,
@@ -50,7 +53,29 @@ function renderView(view: ViewSpec) {
   }
 }
 
-export function DemoShell({ definition, variant = "demo" }: { definition: DemoDefinition; variant?: "demo" | "placeholder" }) {
+export interface DemoShellProps {
+  definition: DemoDefinition;
+  variant?: "demo" | "placeholder";
+  parameterValues?: Record<string, ParameterValue>;
+  onParameterChange?: (key: string, value: ParameterValue) => void;
+  measurementValues?: Record<string, MeasurementValue>;
+  gapValue?: number;
+  topology?: { value: string | number | null; state: "topological" | "trivial" | "critical"; detail?: string };
+  linkedCursorLabel?: string;
+  renderView?: (view: ViewSpec) => ReactNode;
+}
+
+export function DemoShell({
+  definition,
+  variant = "demo",
+  parameterValues,
+  onParameterChange,
+  measurementValues,
+  gapValue,
+  topology,
+  linkedCursorLabel,
+  renderView: renderInjectedView
+}: DemoShellProps) {
   const { meta } = definition;
 
   return (
@@ -65,7 +90,7 @@ export function DemoShell({ definition, variant = "demo" }: { definition: DemoDe
           </div>
           <div className="demo-hero__badges">
             <ComputeModeBadge modes={meta.computeMode} />
-            <TopologyBadge value="shell" />
+            <TopologyBadge detail={topology?.detail} state={topology?.state} value={topology?.value ?? "shell"} />
           </div>
         </header>
 
@@ -75,19 +100,19 @@ export function DemoShell({ definition, variant = "demo" }: { definition: DemoDe
         </section>
 
         <section className="workspace-grid">
-          <div className="main-view">{renderView(definition.mainView)}</div>
+          <div className="main-view">{renderInjectedView?.(definition.mainView) ?? renderView(definition.mainView)}</div>
           <aside className="control-rail">
-            <ParameterPanel parameters={definition.parameters} />
-            <MeasurementPanel observables={definition.observables} />
-            <GapMeter />
-            <LinkedCursorController />
+            <ParameterPanel onChange={onParameterChange} parameters={definition.parameters} values={parameterValues} />
+            <MeasurementPanel observables={definition.observables} values={measurementValues} />
+            <GapMeter value={gapValue} />
+            <LinkedCursorController cursor={linkedCursorLabel ? { kind: "k-point", label: linkedCursorLabel } : undefined} />
           </aside>
         </section>
 
         <section className="linked-view-grid" aria-label="linked views">
           {definition.linkedViews.map((view) => (
             <div className="linked-view" key={view.id}>
-              {renderView(view)}
+              {renderInjectedView?.(view) ?? renderView(view)}
             </div>
           ))}
         </section>

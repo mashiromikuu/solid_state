@@ -1,4 +1,4 @@
-import PlaceholderDemo from "../PlaceholderDemo";
+import QwzDemoRuntime from "../QwzDemoRuntime";
 import {
   baseIndicators,
   baseWarnings,
@@ -70,4 +70,4 @@ export const definition: DemoDefinition = {
   extensions: [extension("preimage-probe", "Preimage probe", "Pick a point on the sphere and count signed preimages.")]
 };
 
-export default PlaceholderDemo;
+export default QwzDemoRuntime;

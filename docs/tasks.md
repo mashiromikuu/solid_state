@@ -71,7 +71,7 @@ Human review needed:
 ## 2026-07-05 - Shared visualization foundation
 
 Branch: task/mainline-b-mvp
-Commit: pending
+Commit: c9b4576
 
 Completed:
 - Upgraded shared UI controls to support controlled values and callbacks.
@@ -97,3 +97,39 @@ Open issues:
 
 Human review needed:
 - Three.js sphere is intentionally lightweight; advanced camera controls remain future polish.
+
+## 2026-07-05 - B1-B5 L1 demo implementation
+
+Branch: task/mainline-b-mvp
+Commit: pending
+
+Completed:
+- Added `QwzDemoRuntime` for B1-B5 with URL query synchronization, controlled parameters, linked cursor labels, QWZ readouts, and shared component wiring.
+- Implemented derived L1 data helpers for d-norm grids, gap grids, band paths, surface samples, cumulative Chern, and readout bundles.
+- Wired B1-B5 routes to real interactive QWZ views while leaving B6-B8 untouched for L2 phase.
+
+Changed files:
+- `src/demos/QwzDemoRuntime.tsx`
+- `src/demos/b1-two-band/index.tsx`
+- `src/demos/b2-gap-closing/index.tsx`
+- `src/demos/b3-berry-curvature/index.tsx`
+- `src/demos/b4-chern-accumulator/index.tsx`
+- `src/demos/b5-bloch-wrapping/index.tsx`
+- `src/lib/numerics/qwz-derived.ts`
+- `src/lib/numerics/index.ts`
+- `src/components/layout/DemoShell.tsx`
+
+Documents updated:
+- `docs/tasks.md`
+
+Validation:
+- `pnpm typecheck`: passed.
+- `pnpm lint`: passed.
+- `pnpm test`: passed, 3 files / 20 tests.
+- `pnpm build`: passed.
+
+Open issues:
+- B6-B8 still use placeholder shells pending L2 worker/ribbon foundation.
+
+Human review needed:
+- Visual fidelity is MVP-level; physics calculations are real for B1-B5.

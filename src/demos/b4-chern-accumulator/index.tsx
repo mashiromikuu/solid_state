@@ -1,4 +1,4 @@
-import PlaceholderDemo from "../PlaceholderDemo";
+import QwzDemoRuntime from "../QwzDemoRuntime";
 import {
   baseIndicators,
   baseWarnings,
@@ -70,4 +70,4 @@ export const definition: DemoDefinition = {
   extensions: [extension("dual-accumulator", "Dual accumulator race", "Compare two m values side by side.")]
 };
 
-export default PlaceholderDemo;
+export default QwzDemoRuntime;

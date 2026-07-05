@@ -1,4 +1,4 @@
-import PlaceholderDemo from "../PlaceholderDemo";
+import QwzDemoRuntime from "../QwzDemoRuntime";
 import {
   baseIndicators,
   baseWarnings,
@@ -85,4 +85,4 @@ export const definition: DemoDefinition = {
   extensions: [extension("codemirror-curvature", "Custom d-vector curvature", "Run the same heatmap on constrained custom two-band functions.")]
 };
 
-export default PlaceholderDemo;
+export default QwzDemoRuntime;
