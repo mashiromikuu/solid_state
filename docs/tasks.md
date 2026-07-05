@@ -171,7 +171,7 @@ Human review needed:
 ## 2026-07-05 - B6-B8 edge demo implementation
 
 Branch: task/mainline-b-mvp
-Commit: pending
+Commit: 45d8d41
 
 Completed:
 - Wired B6, B7, and B8 to `RibbonProvider` through debounced L2 compute calls.
@@ -199,3 +199,41 @@ Open issues:
 
 Human review needed:
 - B6-B8 are real JS fallback computations but capped for MVP browser responsiveness.
+
+## 2026-07-05 - Integration and release check
+
+Branch: task/mainline-b-mvp
+Commit: pending
+
+Completed:
+- Updated README, architecture, decisions, and task log for completed Mainline B MVP.
+- Added architecture boundary test for demo-to-demo imports.
+- Verified registry scope remains exactly B1-B8 P0.
+- Verified dev server routes `/` and all B1-B8 pages return HTTP 200.
+
+Changed files:
+- `README.md`
+- `docs/architecture.md`
+- `docs/decisions.md`
+- `docs/tasks.md`
+- `tests/architecture-boundaries.test.ts`
+
+Documents updated:
+- `README.md`
+- `docs/architecture.md`
+- `docs/decisions.md`
+- `docs/tasks.md`
+
+Validation:
+- `pnpm install --offline --config.confirm-modules-purge=false`: passed.
+- `pnpm lint`: passed.
+- `pnpm typecheck`: passed.
+- `pnpm test`: passed, 5 files / 26 tests.
+- `pnpm build`: passed.
+- Dev route check: `/` and B1-B8 routes returned HTTP 200.
+
+Open issues:
+- Python Playwright was unavailable in this environment, so screenshot-level browser verification was not run.
+
+Human review needed:
+- Review visual polish and performance on a real laptop browser, especially B6-B8 worker compute caps.

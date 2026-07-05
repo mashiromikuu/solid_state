@@ -23,7 +23,7 @@ The app is configured with `output: "export"` for Phase 1-5 static hosting.
 
 ## Architecture Skeleton Gate
 
-The first milestone is an architecture skeleton only:
+The first milestone is complete:
 
 - App Router routes: `/` and `/b/[demoId]`.
 - Registry contains exactly B1-B8.
@@ -31,4 +31,11 @@ The first milestone is an architecture skeleton only:
 - Compute providers are interface stubs only.
 - URL state serialization has round-trip tests.
 
-No B1-B8 physics computation is implemented before the skeleton gate commit.
+Skeleton commit: `92138b3`.
+
+## Mainline B MVP Status
+
+- B1-B5 use L1 QWZ TypeScript numerics.
+- B6-B8 use L2 Worker-capable ribbon provider with JS Jacobi fallback.
+- URL state preserves demo id and parameter state through query serialization.
+- Build target remains static export.

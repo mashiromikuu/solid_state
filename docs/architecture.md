@@ -50,3 +50,13 @@ output: "export"
 ```
 
 Dynamic demo routes are generated from the registry with `generateStaticParams`.
+
+## MVP Runtime
+
+`src/demos/QwzDemoRuntime.tsx` is the shared Mainline B client runtime:
+
+- B1-B5: L1 inline QWZ calculations.
+- B6-B8: debounced L2 ribbon provider calls with previous-result ghost state.
+- All parameter changes flow through controlled `ParameterPanel` values and URL query synchronization.
+
+Demo packages do not import each other. Shared code lives in `src/lib`, `src/components/ui`, and `src/components/viz`.

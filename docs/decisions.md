@@ -23,3 +23,9 @@ Reason: The task requires Architecture Skeleton Gate validation and commit befor
 Decision: L2 ribbon spectrum will start from Web Worker + JS fallback in the Mainline B implementation phase; WASM remains an interface upgrade path.
 
 Reason: B6-B8 must not block the UI, but the MVP does not require a completed WASM eigensolver before the skeleton gate.
+
+## ADR-0005: One shared Mainline B runtime
+
+Decision: B1-B8 use one shared `QwzDemoRuntime` rather than per-demo local view code.
+
+Reason: The MVP must prove registry-driven reuse and avoid demo-to-demo imports. The runtime switches by `demoId` while keeping calculations in `@/lib/numerics` and reusable views in `@/components/viz`.
