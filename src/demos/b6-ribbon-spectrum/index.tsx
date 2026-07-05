@@ -1,4 +1,4 @@
-import PlaceholderDemo from "../PlaceholderDemo";
+import QwzDemoRuntime from "../QwzDemoRuntime";
 import {
   baseIndicators,
   baseWarnings,
@@ -101,4 +101,4 @@ export const definition: DemoDefinition = {
   extensions: [extension("wavefunction-popover", "Wavefunction popover", "Hover a spectral state and preview psi(y).")]
 };
 
-export default PlaceholderDemo;
+export default QwzDemoRuntime;

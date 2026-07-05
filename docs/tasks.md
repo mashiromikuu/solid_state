@@ -137,7 +137,7 @@ Human review needed:
 ## 2026-07-05 - L2 ribbon worker foundation
 
 Branch: task/mainline-b-mvp
-Commit: pending
+Commit: 827676c
 
 Completed:
 - Implemented QWZ ribbon Hamiltonian construction, JS Jacobi symmetric eigensolver fallback, spectrum computation, edge tagging, selected eigenstate analysis, and xi/IPR/centroid extraction.
@@ -167,3 +167,35 @@ Open issues:
 
 Human review needed:
 - JS Jacobi fallback is MVP-scale only; WASM eigensolver remains the planned upgrade path.
+
+## 2026-07-05 - B6-B8 edge demo implementation
+
+Branch: task/mainline-b-mvp
+Commit: pending
+
+Completed:
+- Wired B6, B7, and B8 to `RibbonProvider` through debounced L2 compute calls.
+- Added worker status, ghost previous result path, ribbon spectrum selection, bulk-edge split view, and edge-state wavefunction strip.
+- Added selected-eigenstate analysis readouts for centroid, IPR, xi, and fit residual.
+
+Changed files:
+- `src/demos/QwzDemoRuntime.tsx`
+- `src/demos/b6-ribbon-spectrum/index.tsx`
+- `src/demos/b7-bulk-boundary/index.tsx`
+- `src/demos/b8-edge-wavefunction/index.tsx`
+- `src/styles/tokens.css`
+
+Documents updated:
+- `docs/tasks.md`
+
+Validation:
+- `pnpm typecheck`: passed.
+- `pnpm lint`: passed.
+- `pnpm test`: passed, 4 files / 25 tests.
+- `pnpm build`: passed.
+
+Open issues:
+- L2 UI progress is coarse status-level progress, not per-k progress.
+
+Human review needed:
+- B6-B8 are real JS fallback computations but capped for MVP browser responsiveness.

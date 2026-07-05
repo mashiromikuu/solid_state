@@ -1,4 +1,4 @@
-import PlaceholderDemo from "../PlaceholderDemo";
+import QwzDemoRuntime from "../QwzDemoRuntime";
 import {
   baseIndicators,
   baseWarnings,
@@ -90,4 +90,4 @@ export const definition: DemoDefinition = {
   extensions: [extension("xi-gap-recorder", "xi-gap recorder", "Accumulate measured xi versus gap to reveal inverse scaling.")]
 };
 
-export default PlaceholderDemo;
+export default QwzDemoRuntime;

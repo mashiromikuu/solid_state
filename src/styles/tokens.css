@@ -525,6 +525,26 @@
   color: var(--color-muted);
 }
 
+.split-viz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.split-viz > * {
+  min-width: 0;
+}
+
+.split-viz .canvas-viz,
+.split-viz .svg-viz,
+.split-viz .surface-viz {
+  min-height: 340px;
+}
+
+.split-viz--wide {
+  grid-template-columns: minmax(300px, 0.9fr) minmax(320px, 1.1fr);
+}
+
 .linked-view .viz-frame {
   min-height: 220px;
 }

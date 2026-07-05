@@ -1,4 +1,4 @@
-import PlaceholderDemo from "../PlaceholderDemo";
+import QwzDemoRuntime from "../QwzDemoRuntime";
 import {
   baseIndicators,
   baseWarnings,
@@ -81,4 +81,4 @@ export const definition: DemoDefinition = {
   extensions: [extension("challenge-mode", "Find-a-counterexample challenge", "Track attempts to make stable bulk and edge integers differ.")]
 };
 
-export default PlaceholderDemo;
+export default QwzDemoRuntime;
