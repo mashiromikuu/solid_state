@@ -101,7 +101,7 @@ Human review needed:
 ## 2026-07-05 - B1-B5 L1 demo implementation
 
 Branch: task/mainline-b-mvp
-Commit: pending
+Commit: 3b2bbbb
 
 Completed:
 - Added `QwzDemoRuntime` for B1-B5 with URL query synchronization, controlled parameters, linked cursor labels, QWZ readouts, and shared component wiring.
@@ -133,3 +133,37 @@ Open issues:
 
 Human review needed:
 - Visual fidelity is MVP-level; physics calculations are real for B1-B5.
+
+## 2026-07-05 - L2 ribbon worker foundation
+
+Branch: task/mainline-b-mvp
+Commit: pending
+
+Completed:
+- Implemented QWZ ribbon Hamiltonian construction, JS Jacobi symmetric eigensolver fallback, spectrum computation, edge tagging, selected eigenstate analysis, and xi/IPR/centroid extraction.
+- Added `RibbonProvider` with browser Worker path and Node/test fallback path.
+- Added `src/workers/ribbon.worker.ts` using the shared worker protocol style.
+- Added deterministic small-system tests for matrix symmetry, eigensolver, spectrum shapes, eigenstate analysis, and provider contract.
+
+Changed files:
+- `src/lib/numerics/ribbon.ts`
+- `src/lib/numerics/index.ts`
+- `src/lib/providers/ribbon-provider.ts`
+- `src/lib/providers/index.ts`
+- `src/workers/ribbon.worker.ts`
+- `tests/numerics/ribbon.test.ts`
+
+Documents updated:
+- `docs/tasks.md`
+
+Validation:
+- `pnpm typecheck`: passed.
+- `pnpm lint`: passed.
+- `pnpm test`: passed, 4 files / 25 tests.
+- `pnpm build`: passed.
+
+Open issues:
+- B6-B8 UI wiring still pending; worker progress UI will be handled in M5.
+
+Human review needed:
+- JS Jacobi fallback is MVP-scale only; WASM eigensolver remains the planned upgrade path.
