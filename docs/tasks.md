@@ -203,7 +203,7 @@ Human review needed:
 ## 2026-07-05 - Integration and release check
 
 Branch: task/mainline-b-mvp
-Commit: pending
+Commit: c607757
 
 Completed:
 - Updated README, architecture, decisions, and task log for completed Mainline B MVP.
